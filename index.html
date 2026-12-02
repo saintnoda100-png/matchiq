@@ -25,7 +25,7 @@ footer{position:fixed;bottom:0;left:0;right:0;background:rgba(13,16,23,.97);bord
 <section id="today" class="page active">
  <div class="hero"><div class="eyebrow">THE GAME. UNDERSTOOD.</div><h1>Football, smarter.</h1><p>Your home for fixtures, results, league tables, football news and player information from around the world.</p><div class="actions"><button class="btn" onclick="showPage('scores')">Explore matches</button><button class="btn secondary" onclick="showPage('quiz')">Daily quiz</button></div></div>
  <div class="sectionhead"><h2>Match centre</h2><span class="muted">Sample display</span></div>
- <div class="grid">
+ <div class="grid" id="live-matches">
   <div class="card"><div class="league">ENGLISH PREMIER LEAGUE</div><div class="match"><div class="teams"><span>🔴 Arsenal</span><span>⚪ Tottenham</span></div><div class="score">2 - 2<br><span class="status">FT · SAMPLE</span></div></div></div>
   <div class="card"><div class="league">GERMAN BUNDESLIGA</div><div class="match"><div class="teams"><span>🔴 Bayern Munich</span><span>🟡 Dortmund</span></div><div class="score">— : —<br><span class="muted">Upcoming · SAMPLE</span></div></div></div>
   <div class="card"><div class="league">SPANISH LA LIGA</div><div class="match"><div class="teams"><span>⚪ Real Madrid</span><span>🔵 Barcelona</span></div><div class="score">— : —<br><span class="muted">Fixture · SAMPLE</span></div></div></div>
@@ -50,5 +50,41 @@ footer{position:fixed;bottom:0;left:0;right:0;background:rgba(13,16,23,.97);bord
 <script>
 function showPage(id,button){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));const target=document.getElementById(id);if(target)target.classList.add('active');document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));window.scrollTo({top:0,behavior:'smooth'});}
 function answer(button,correct){const result=document.getElementById('quizresult');result.textContent=correct?'Correct! +10 demo points.':'Not quite — the correct answer is Argentina.';result.style.color=correct?'#48c78e':'#e7b84b';}
+async function loadLiveMatches(){
+  const container=document.getElementById('live-matches');
+  if(!container)return;
+
+  try{
+    const res=await fetch('https://matchiq-football-api.saintnoda100.workers.dev/?type=live');
+    if(!res.ok)throw new Error('API error');
+
+    const data=await res.json();
+    const matches=data.response||[];
+
+    if(matches.length===0){
+      container.innerHTML='<div class="card">No live matches right now.</div>';
+      return;
+    }
+
+    container.innerHTML=matches.slice(0,12).map(m=>{
+      const home=m.teams.home.name;
+      const away=m.teams.away.name;
+      const hs=m.goals.home??0;
+      const as=m.goals.away??0;
+      const league=m.league.name;
+      const minute=m.fixture.status.elapsed;
+      return `<div class="card">
+        <div class="league">${league}</div>
+        <div class="match">
+          <div class="teams"><span>${home}</span><span>${away}</span></div>
+          <div class="score">${hs} - ${as}<br>
+          <span class="status">${minute===null?'LIVE':minute+"'"} </span></div>
+        </div>
+      </div>`;
+    }).join('');
+  }catch(error){
+    container.innerHTML='<div class="card">Live scores temporarily unavailable.</div>';
+  }
+}loadLiveMatches();
 </script>
 </body></html>
