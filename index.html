@@ -1,90 +1,241 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#090b10">
-<title>MatchIQ | World Football Hub</title>
-<style>
-:root{--bg:#090b10;--panel:#121722;--panel2:#192131;--gold:#e7b84b;--muted:#9aa5b5;--line:#273143;--white:#f5f7fb;--green:#48c78e}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
-header{position:sticky;top:0;z-index:5;background:rgba(9,11,16,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:14px 18px}
-.top{max-width:1100px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{font-size:23px;font-weight:900;letter-spacing:1px}.brand span{color:var(--gold)}.tag{font-size:10px;color:var(--muted);letter-spacing:2px;margin-top:2px}.livepill{border:1px solid #355744;color:#8ee0b5;border-radius:30px;padding:7px 10px;font-size:11px}
-main{max-width:1100px;margin:0 auto;padding:20px 16px 100px}.hero{background:linear-gradient(120deg,#20283a,#111722 65%,#3a2b13);border:1px solid #3a3d42;border-radius:20px;padding:24px;margin-bottom:20px}.eyebrow{color:var(--gold);font-size:11px;font-weight:800;letter-spacing:2px}.hero h1{font-size:clamp(27px,6vw,43px);line-height:1.08;margin:10px 0}.hero p{color:#c2cad6;max-width:560px;line-height:1.5;margin:0}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.btn{border:0;border-radius:10px;padding:11px 15px;font-weight:800;background:var(--gold);color:#17130a;cursor:pointer}.btn.secondary{background:#283246;color:var(--white);border:1px solid #3b4960}
-.sectionhead{display:flex;align-items:center;justify-content:space-between;margin:24px 0 12px}.sectionhead h2{font-size:18px;margin:0}.muted{color:var(--muted);font-size:12px}.grid{display:grid;grid-template-columns:repeat( auto-fit,minmax(220px,1fr));gap:12px}.card{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:15px}.match{display:flex;align-items:center;justify-content:space-between;gap:10px}.teams{display:flex;flex-direction:column;gap:9px;font-weight:700}.score{text-align:right;font-size:20px;font-weight:900}.status{font-size:10px;color:var(--green);font-weight:800;letter-spacing:1px}.league{font-size:11px;color:var(--gold);margin-bottom:12px}.tabs{display:flex;gap:8px;overflow:auto;padding:4px 0 12px}.tab{white-space:nowrap;border:1px solid var(--line);background:var(--panel);color:#cbd3df;border-radius:30px;padding:9px 13px;cursor:pointer}.tab.active{background:var(--gold);color:#17130a;border-color:var(--gold);font-weight:800}
-.page{display:none}.page.active{display:block}.newsitem{display:flex;gap:12px;align-items:flex-start}.newsicon{width:54px;height:54px;flex:0 0 54px;border-radius:12px;background:#292b32;display:grid;place-items:center;font-size:25px}.newsitem h3{font-size:15px;margin:0 0 6px}.newsitem p{font-size:12px;color:var(--muted);margin:0;line-height:1.45}
-table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:11px 7px;border-bottom:1px solid var(--line)}th{color:var(--muted);font-size:10px;text-transform:uppercase}td:last-child,th:last-child{text-align:right}
-.notice{background:#292315;border:1px solid #665027;color:#e9d5a5;padding:12px;border-radius:12px;font-size:12px;line-height:1.5;margin-top:15px}.player{display:flex;align-items:center;justify-content:space-between}.avatar{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:#283246;margin-right:10px}.playerleft{display:flex;align-items:center}.rank{color:var(--gold);font-weight:900}
-footer{position:fixed;bottom:0;left:0;right:0;background:rgba(13,16,23,.97);border-top:1px solid var(--line);display:flex;justify-content:center;z-index:8;padding:7px 5px calc(7px + env(safe-area-inset-bottom))}.nav{width:min(700px,100%);display:flex;justify-content:space-around}.nav button{background:none;border:0;color:var(--muted);font-size:10px;display:flex;flex-direction:column;align-items:center;gap:3px;padding:5px 9px;cursor:pointer}.nav button b{font-size:19px}.nav button.active{color:var(--gold)}
-@media(min-width:700px){main{padding-top:28px}.hero{padding:34px}.nav button{font-size:12px}}
-</style>
-</head>
-<body>
-<header><div class="top"><div><div class="brand">MATCH<span>IQ</span> ⚽</div><div class="tag">WORLD FOOTBALL HUB</div></div><div class="livepill">● MATCH CENTRE</div></div></header>
-<main>
-<section id="today" class="page active">
- <div class="hero"><div class="eyebrow">THE GAME. UNDERSTOOD.</div><h1>Football, smarter.</h1><p>Your home for fixtures, results, league tables, football news and player information from around the world.</p><div class="actions"><button class="btn" onclick="showPage('scores')">Explore matches</button><button class="btn secondary" onclick="showPage('quiz')">Daily quiz</button></div></div>
- <div class="sectionhead"><h2>Match centre</h2><span class="muted">Sample display</span></div>
- <div class="grid" id="live-matches">
-  <div class="card"><div class="league">ENGLISH PREMIER LEAGUE</div><div class="match"><div class="teams"><span>🔴 Arsenal</span><span>⚪ Tottenham</span></div><div class="score">2 - 2<br><span class="status">FT · SAMPLE</span></div></div></div>
-  <div class="card"><div class="league">GERMAN BUNDESLIGA</div><div class="match"><div class="teams"><span>🔴 Bayern Munich</span><span>🟡 Dortmund</span></div><div class="score">— : —<br><span class="muted">Upcoming · SAMPLE</span></div></div></div>
-  <div class="card"><div class="league">SPANISH LA LIGA</div><div class="match"><div class="teams"><span>⚪ Real Madrid</span><span>🔵 Barcelona</span></div><div class="score">— : —<br><span class="muted">Fixture · SAMPLE</span></div></div></div>
- </div>
- <div class="notice">Demo content: these scores and fixtures are examples, not live results. We'll connect a verified football data provider in a later step.</div>
- <div class="sectionhead"><h2>Latest football news</h2><button class="tab" onclick="showPage('news')">View all</button></div>
- <div class="card newsitem"><div class="newsicon">📰</div><div><h3>North London derby ends level after late equaliser</h3><p>Sample headline for the MatchIQ news layout.</p></div></div>
-</section>
-<section id="scores" class="page">
- <div class="sectionhead"><h2>Fixtures & results</h2><span class="muted">Worldwide</span></div><div class="tabs"><button class="tab active">All</button><button class="tab">Today</button><button class="tab">Tomorrow</button><button class="tab">Results</button></div>
- <div class="grid"><div class="card"><div class="league">PREMIER LEAGUE · SAMPLE</div><div class="match"><div class="teams"><span>Arsenal</span><span>Tottenham</span></div><div class="score">2 - 2<br><span class="status">FULL TIME</span></div></div></div><div class="card"><div class="league">SERIE A · SAMPLE</div><div class="match"><div class="teams"><span>Inter</span><span>Juventus</span></div><div class="score">— : —<br><span class="muted">Upcoming</span></div></div></div></div>
- <div class="notice">Live scores will appear here after we connect a football API. No live data is being claimed yet.</div>
-</section>
-<section id="news" class="page"><div class="sectionhead"><h2>Football news</h2><span class="muted">World coverage</span></div><div class="grid"><div class="card newsitem"><div class="newsicon">📰</div><div><h3>North London derby ends level after late equaliser</h3><p>Sample article preview. Connect a news source to publish verified updates.</p></div></div><div class="card newsitem"><div class="newsicon">🔄</div><div><h3>Transfer watch: summer window tracker</h3><p>Sample news card for future transfer coverage.</p></div></div><div class="card newsitem"><div class="newsicon">🏟️</div><div><h3>European football: weekend fixtures to watch</h3><p>Sample editorial card.</p></div></div></div></section>
-<section id="leagues" class="page"><div class="sectionhead"><h2>League standings</h2><span class="muted">Example table</span></div><div class="card"><div class="league">PREMIER LEAGUE · DEMO DATA</div><table><thead><tr><th>#</th><th>Club</th><th>MP</th><th>Pts</th></tr></thead><tbody><tr><td>1</td><td>Arsenal</td><td>10</td><td>25</td></tr><tr><td>2</td><td>Manchester City</td><td>10</td><td>23</td></tr><tr><td>3</td><td>Liverpool</td><td>10</td><td>22</td></tr><tr><td>4</td><td>Aston Villa</td><td>10</td><td>20</td></tr><tr><td>5</td><td>Tottenham</td><td>10</td><td>19</td></tr></tbody></table></div><div class="notice">Standings above are illustrative only, not current league positions.</div></section>
-<section id="players" class="page"><div class="sectionhead"><h2>Players & kits</h2><span class="muted">Player hub</span></div><div class="grid"><div class="card player"><div class="playerleft"><div class="avatar">⚽</div><div><b>Harry Kane</b><div class="muted">Forward · Sample profile</div></div></div><b class="rank">9</b></div><div class="card player"><div class="playerleft"><div class="avatar">⚽</div><div><b>Bukayo Saka</b><div class="muted">Forward · Sample profile</div></div></div><b class="rank">7</b></div><div class="card player"><div class="playerleft"><div class="avatar">⚽</div><div><b>Jude Bellingham</b><div class="muted">Midfielder · Sample profile</div></div></div><b class="rank">5</b></div></div><div class="notice">Player names are examples. Real player statistics and kit information require a data source.</div></section>
-<section id="quiz" class="page"><div class="sectionhead"><h2>Daily football quiz</h2><span class="muted">Earn points</span></div><div class="card"><div class="eyebrow">QUESTION 1</div><h3>Which country won the 2022 FIFA World Cup?</h3><div class="actions"><button class="tab" onclick="answer(this,false)">France</button><button class="tab" onclick="answer(this,true)">Argentina</button><button class="tab" onclick="answer(this,false)">Brazil</button><button class="tab" onclick="answer(this,false)">Germany</button></div><p id="quizresult" class="muted">Choose your answer.</p></div></section>
-<section id="trophies" class="page"><div class="sectionhead"><h2>Leaderboard</h2><span class="muted">Community</span></div><div class="card"><div class="player"><b>🥇 FootballFan</b><b class="rank">1,250 pts</b></div><hr style="border:0;border-top:1px solid var(--line);margin:12px 0"><div class="player"><b>🥈 GoalMachine</b><b class="rank">980 pts</b></div><hr style="border:0;border-top:1px solid var(--line);margin:12px 0"><div class="player"><b>🥉 MatchMaster</b><b class="rank">870 pts</b></div></div><div class="notice">Example leaderboard. Accounts and saved scores are not connected yet.</div></section>
-<section id="profile" class="page"><div class="sectionhead"><h2>Your profile</h2></div><div class="card"><div class="avatar" style="width:64px;height:64px;font-size:28px">👤</div><h2>MatchIQ Fan</h2><p class="muted">Football enthusiast</p><div class="grid"><div><div class="eyebrow">RANK</div><h2>#--</h2></div><div><div class="eyebrow">POINTS</div><h2>0</h2></div><div><div class="eyebrow">STREAK</div><h2>0 days</h2></div></div></div></section>
-</main>
-<footer><nav class="nav"><button class="active" data-page="today" onclick="showPage('today',this)"><b>⌂</b>Today</button><button data-page="news" onclick="showPage('news',this)"><b>▤</b>News</button><button data-page="players" onclick="showPage('players',this)"><b>♧</b>Kits</button><button data-page="trophies" onclick="showPage('trophies',this)"><b>🏆</b>Trophies</button><button data-page="profile" onclick="showPage('profile',this)"><b>◉</b>Profile</button></nav></footer>
-<script>
-function showPage(id,button){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));const target=document.getElementById(id);if(target)target.classList.add('active');document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));window.scrollTo({top:0,behavior:'smooth'});}
-function answer(button,correct){const result=document.getElementById('quizresult');result.textContent=correct?'Correct! +10 demo points.':'Not quite — the correct answer is Argentina.';result.style.color=correct?'#48c78e':'#e7b84b';}
-async function loadLiveMatches(){
-  const container=document.getElementById('live-matches');
-  if(!container)return;
-
-  try{
-    const res=await fetch('https://matchiq-football-api.saintnoda100.workers.dev/?type=live');
-    if(!res.ok)throw new Error('API error');
-
-    const data=await res.json();
-    const matches=data.response||[];
-
-    if(matches.length===0){
-      container.innerHTML='<div class="card">No live matches right now.</div>';
-      return;
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>APEXBET // Next-Gen Sportsbook</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #090d16;
+      color: #f8fafc;
+      overflow-x: hidden;
     }
+    .font-mono {
+      font-family: 'JetBrains Mono', monospace;
+    }
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #0f172a; }
+    ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: #334155; }
 
-    container.innerHTML=matches.slice(0,12).map(m=>{
-      const home=m.teams.home.name;
-      const away=m.teams.away.name;
-      const hs=m.goals.home??0;
-      const as=m.goals.away??0;
-      const league=m.league.name;
-      const minute=m.fixture.status.elapsed;
-      return `<div class="card">
-        <div class="league">${league}</div>
-        <div class="match">
-          <div class="teams"><span>${home}</span><span>${away}</span></div>
-          <div class="score">${hs} - ${as}<br>
-          <span class="status">${minute===null?'LIVE':minute+"'"} </span></div>
+    /* Odds Flash Animations */
+    @keyframes flashGreen {
+      0% { background-color: rgba(16, 185, 129, 0.45); border-color: #10b981; }
+      100% { background-color: #161f33; border-color: #1e293b; }
+    }
+    @keyframes flashRed {
+      0% { background-color: rgba(239, 68, 68, 0.45); border-color: #ef4444; }
+      100% { background-color: #161f33; border-color: #1e293b; }
+    }
+    .odds-up { animation: flashGreen 1.2s ease-out; }
+    .odds-down { animation: flashRed 1.2s ease-out; }
+  </style>
+</head>
+<body class="h-screen flex flex-col">
+
+  <!-- Top Navigation Bar -->
+  <header class="h-16 bg-[#0f1624]/90 backdrop-blur-md border-b border-slate-800/80 px-6 flex items-center justify-between sticky top-0 z-50">
+    <div class="flex items-center gap-8">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-emerald-400 to-cyan-500 flex items-center justify-center shadow-lg shadow-emerald-500/20">
+          <svg class="w-5 h-5 text-slate-950 font-bold" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+          </svg>
         </div>
-      </div>`;
-    }).join('');
-  }catch(error){
-    container.innerHTML='<div class="card">Live scores temporarily unavailable.</div>';
-  }
-}loadLiveMatches();
-</script>
-</body></html>
+        <span class="text-xl font-extrabold tracking-tight bg-gradient-to-r from-white to-slate-400 bg-clip-text text-transparent">
+          APEX<span class="text-emerald-400">BET</span>
+        </span>
+      </div>
+
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-400">
+        <a href="#" class="text-white border-b-2 border-emerald-400 py-5">Sportsbook</a>
+        <a href="#" class="hover:text-white transition flex items-center gap-1.5">
+          Live In-Play
+          <span class="px-1.5 py-0.5 text-[10px] font-bold bg-rose-500/20 text-rose-400 rounded-full animate-pulse">LIVE</span>
+        </a>
+        <a href="#" class="hover:text-white transition">Esports</a>
+        <a href="#" class="hover:text-white transition">Promotions</a>
+      </nav>
+    </div>
+
+    <!-- Wallet & Profile -->
+    <div class="flex items-center gap-4">
+      <div class="bg-[#161f33] border border-slate-700/60 rounded-xl px-4 py-1.5 flex items-center gap-3">
+        <div>
+          <div class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">Balance</div>
+          <div id="user-balance" class="font-mono text-sm font-bold text-emerald-400">$2,500.00</div>
+        </div>
+        <button onclick="depositFunds()" class="bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-bold px-3 py-1.5 rounded-lg transition shadow-md shadow-emerald-500/20">
+          + Deposit
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <div class="flex-1 flex overflow-hidden">
+    
+    <!-- Left Sidebar: Sports Navigation -->
+    <aside class="w-60 bg-[#0d1320] border-r border-slate-800/80 p-4 hidden lg:flex flex-col justify-between overflow-y-auto">
+      <div>
+        <div class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3 px-2">Sports</div>
+        <ul id="sport-filters" class="space-y-1">
+          <li>
+            <button data-sport="ALL" class="sport-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl bg-emerald-500/10 text-emerald-400 font-semibold text-sm transition">
+              <span>🔥 All Featured</span>
+              <span class="text-xs bg-emerald-500/20 px-2 py-0.5 rounded-md">6</span>
+            </button>
+          </li>
+          <li>
+            <button data-sport="Football" class="sport-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-slate-400 hover:bg-slate-800/60 hover:text-white font-medium text-sm transition">
+              <span>⚽ Football</span>
+              <span class="text-xs text-slate-500">3</span>
+            </button>
+          </li>
+          <li>
+            <button data-sport="Basketball" class="sport-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-slate-400 hover:bg-slate-800/60 hover:text-white font-medium text-sm transition">
+              <span>🏀 Basketball</span>
+              <span class="text-xs text-slate-500">2</span>
+            </button>
+          </li>
+          <li>
+            <button data-sport="Esports" class="sport-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-slate-400 hover:bg-slate-800/60 hover:text-white font-medium text-sm transition">
+              <span>🎮 Esports</span>
+              <span class="text-xs text-slate-500">1</span>
+            </button>
+          </li>
+        </ul>
+      </div>
+
+      <div class="bg-gradient-to-br from-indigo-900/40 to-purple-900/40 border border-indigo-500/20 rounded-2xl p-4">
+        <div class="text-xs font-bold text-indigo-300 uppercase mb-1">Parlay Boost</div>
+        <p class="text-xs text-slate-300 leading-relaxed mb-3">Add 3+ selections to your slip for an instant <span class="text-emerald-400 font-bold">+15% payout boost</span>.</p>
+        <div class="w-full bg-slate-800 h-1.5 rounded-full overflow-hidden">
+          <div id="boost-bar" class="bg-gradient-to-r from-indigo-400 to-emerald-400 h-full w-0 transition-all duration-300"></div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Center Feed: Hero Banner & Live Matches -->
+    <main class="flex-1 overflow-y-auto p-6 space-y-6">
+      
+      <!-- Featured Banner -->
+      <div class="relative rounded-2xl overflow-hidden bg-gradient-to-r from-slate-900 via-[#131d33] to-emerald-950/50 border border-slate-800 p-6 md:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+        <div class="space-y-2 max-w-lg z-10">
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping"></span>
+            CHAMPIONS NIGHT LIVE
+          </span>
+          <h1 class="text-2xl md:text-3xl font-extrabold tracking-tight text-white">
+            Real-Time Odds. Instant Settlement.
+          </h1>
+          <p class="text-sm text-slate-400">
+            Click any market odds below to build single or multi-leg parlay bets with live market updates.
+          </p>
+        </div>
+        <div class="flex gap-3 z-10">
+          <div class="bg-slate-950/70 backdrop-blur border border-slate-800 rounded-xl p-3 text-center min-w-[90px]">
+            <div class="text-xs text-slate-400">Live Events</div>
+            <div class="text-xl font-bold font-mono text-white">24</div>
+          </div>
+          <div class="bg-slate-950/70 backdrop-blur border border-slate-800 rounded-xl p-3 text-center min-w-[90px]">
+            <div class="text-xs text-slate-400">Avg Payout</div>
+            <div class="text-xl font-bold font-mono text-emerald-400">98.4%</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section Header -->
+      <div class="flex items-center justify-between">
+        <h2 class="text-lg font-bold flex items-center gap-2">
+          <span>Live & Upcoming Markets</span>
+          <span class="text-xs font-normal text-slate-400 bg-slate-800/80 px-2.5 py-0.5 rounded-full">Auto-updating odds</span>
+        </h2>
+        <div class="text-xs text-slate-400 hidden sm:block">1 = Home &nbsp;|&nbsp; X = Draw &nbsp;|&nbsp; 2 = Away</div>
+      </div>
+
+      <!-- Matches Container -->
+      <div id="matches-container" class="space-y-3">
+        <!-- Populated dynamically by script.js -->
+      </div>
+
+    </main>
+
+    <!-- Right Sidebar: Interactive Bet Slip -->
+    <aside class="w-80 xl:w-96 bg-[#0d1320] border-l border-slate-800/80 flex flex-col">
+      <div class="p-4 border-b border-slate-800 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="font-bold text-base">Bet Slip</span>
+          <span id="slip-count" class="bg-emerald-500 text-slate-950 text-xs font-extrabold px-2 py-0.5 rounded-full">0</span>
+        </div>
+        <button onclick="clearSlip()" class="text-xs text-slate-400 hover:text-rose-400 transition">Clear All</button>
+      </div>
+
+      <!-- Slip Items List -->
+      <div id="slip-items" class="flex-1 overflow-y-auto p-4 space-y-3">
+        <div class="h-full flex flex-col items-center justify-center text-center text-slate-500 px-4">
+          <svg class="w-12 h-12 mb-3 text-slate-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+          </svg>
+          <p class="text-sm font-medium text-slate-400">Your bet slip is empty</p>
+          <p class="text-xs mt-1">Select any odds from the matches to start building your bet.</p>
+        </div>
+      </div>
+
+      <!-- Slip Calculation & Checkout Footer -->
+      <div class="p-4 bg-[#111827] border-t border-slate-800 space-y-4">
+        <div class="flex items-center justify-between text-xs">
+          <span class="text-slate-400">Bet Type</span>
+          <span id="bet-type-badge" class="font-bold text-indigo-400 uppercase">Single</span>
+        </div>
+
+        <div>
+          <div class="flex justify-between text-xs text-slate-400 mb-1.5">
+            <span>Wager Amount ($)</span>
+            <div class="space-x-1">
+              <button onclick="setQuickStake(25)" class="bg-slate-800 hover:bg-slate-700 text-slate-200 px-2 py-0.5 rounded text-[11px] font-mono">$25</button>
+              <button onclick="setQuickStake(100)" class="bg-slate-800 hover:bg-slate-700 text-slate-200 px-2 py-0.5 rounded text-[11px] font-mono">$100</button>
+              <button onclick="setQuickStake(500)" class="bg-slate-800 hover:bg-slate-700 text-slate-200 px-2 py-0.5 rounded text-[11px] font-mono">$500</button>
+            </div>
+          </div>
+          <input id="stake-input" type="number" min="1" value="50" oninput="updateCalculations()"
+            class="w-full bg-[#090d16] border border-slate-700 focus:border-emerald-500 focus:outline-none rounded-xl px-3.5 py-2.5 font-mono font-bold text-white text-right" />
+        </div>
+
+        <div class="space-y-1.5 pt-2 border-t border-slate-800/80 text-sm">
+          <div class="flex justify-between text-slate-400">
+            <span>Total Odds</span>
+            <span id="total-odds" class="font-mono font-bold text-white">0.00</span>
+          </div>
+          <div id="boost-row" class="hidden flex justify-between text-emerald-400 text-xs">
+            <span>Parlay Boost (+15%)</span>
+            <span id="boost-amount" class="font-mono">+$0.00</span>
+          </div>
+          <div class="flex justify-between items-center pt-1">
+            <span class="font-semibold text-slate-200">Est. Payout</span>
+            <span id="est-payout" class="font-mono text-lg font-extrabold text-emerald-400">$0.00</span>
+          </div>
+        </div>
+
+        <button id="place-bet-btn" onclick="placeBet()" disabled
+          class="w-full py-3.5 rounded-xl font-bold text-sm uppercase tracking-wider transition duration-200 bg-slate-800 text-slate-500 cursor-not-allowed">
+          Place Bet
+        </button>
+      </div>
+    </aside>
+
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 bg-slate-900 border border-emerald-500/50 text-white px-5 py-3 rounded-xl shadow-2xl flex items-center gap-3 opacity-0 pointer-events-none transition-all duration-300 z-50">
+    <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+    <span id="toast-msg" class="text-sm font-medium">Bet placed successfully!</span>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
